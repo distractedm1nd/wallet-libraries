@@ -77,7 +77,7 @@ pub async fn receiver_history(
             return Err(Status::data_loss("transaction outside requested range"));
         }
         let mut data = raw.data.as_slice();
-        let tx = Transaction::read(&mut data, BranchId::Nu7_1)
+        let tx = Transaction::read(&mut data, BranchId::Nu8)
             .map_err(|_| Status::data_loss("invalid indexed transaction"))?;
         if !data.is_empty() {
             return Err(Status::data_loss("unexpected bytes after transaction"));

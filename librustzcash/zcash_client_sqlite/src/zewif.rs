@@ -1741,7 +1741,7 @@ mod tests {
             nu6_2: one,
             nu6_3: one,
             nu7: one,
-            nu7_1: None,
+            nu8: None,
         }
     }
 

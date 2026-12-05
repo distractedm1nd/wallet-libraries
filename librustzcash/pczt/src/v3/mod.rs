@@ -64,7 +64,7 @@ impl Pczt {
         target: BlockHeight,
     ) -> Result<Self, Error> {
         check_network(&parts.params, pq_activation, target)?;
-        if parts.version != TxVersion::V7 || parts.consensus_branch_id != BranchId::Nu7_1 {
+        if parts.version != TxVersion::V7 || parts.consensus_branch_id != BranchId::Nu8 {
             return Err(Error::InvalidVersion);
         }
         if parts.sapling.is_some() || parts.orchard.is_some() || parts.ironwood.is_some() {
@@ -153,7 +153,7 @@ impl Pczt {
     fn validate(&self, target: BlockHeight) -> Result<(), Error> {
         if self.global.tx_version != V7_TX_VERSION
             || self.global.version_group_id != V7_VERSION_GROUP_ID
-            || self.global.consensus_branch_id != u32::from(BranchId::Nu7_1)
+            || self.global.consensus_branch_id != u32::from(BranchId::Nu8)
             || self.global.tx_modifiable != 0
         {
             return Err(Error::InvalidVersion);
@@ -271,7 +271,7 @@ fn check_network<P: Parameters>(
     if params.network_type() != NetworkType::Regtest {
         return Err(Error::WrongNetwork);
     }
-    if !params.is_nu_active(NetworkUpgrade::Nu7_1, target)
+    if !params.is_nu_active(NetworkUpgrade::Nu8, target)
         || !pq_activation.is_some_and(|height| height <= target)
     {
         return Err(Error::Inactive);

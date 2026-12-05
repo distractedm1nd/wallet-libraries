@@ -157,7 +157,7 @@ pub fn propose<P: Parameters + Clone>(
     change: Option<&Destination>,
     rule: &FeeRule,
 ) -> Result<QuotedPayment, PaymentError> {
-    if !params.is_nu_active(NetworkUpgrade::Nu7_1, target) {
+    if !params.is_nu_active(NetworkUpgrade::Nu8, target) {
         return Err(PaymentError::Inactive);
     }
     check_activation(params.network_type(), pq_activation, target)

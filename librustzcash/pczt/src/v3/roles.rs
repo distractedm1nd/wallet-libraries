@@ -47,7 +47,7 @@ impl Pczt {
 
     fn effects(&self) -> Result<TransactionData<Effects>, Error> {
         TransactionData::from_parts_v7_with_pq(
-            BranchId::Nu7_1,
+            BranchId::Nu8,
             self.global.fallback_lock_time.unwrap_or(0),
             self.global.expiry_height.into(),
             self.legacy
@@ -153,7 +153,7 @@ impl Pczt {
     pub fn extract(&self, funding: &[Transaction]) -> Result<Transaction, Error> {
         self.verify_spent_coins(funding)?;
         let tx = TransactionData::<Authorized>::from_parts_v7_with_pq(
-            BranchId::Nu7_1,
+            BranchId::Nu8,
             self.global.fallback_lock_time.unwrap_or(0),
             self.global.expiry_height.into(),
             self.legacy

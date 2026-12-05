@@ -88,7 +88,7 @@ fn active_target<P: Parameters>(
         .map(BlockHeight::from_u32)
         .ok_or_else(|| invalid("Regtest height overflow"))?;
     let activation = params
-        .activation_height(NetworkUpgrade::Nu7_1)
+        .activation_height(NetworkUpgrade::Nu8)
         .zip(pq_activation)
         .map(|(v7, pq)| v7.max(pq));
     check_activation(params.network_type(), activation, target)
@@ -251,7 +251,7 @@ mod tests {
             nu6_2: first,
             nu6_3: first,
             nu7: first,
-            nu7_1: Some(11.into()),
+            nu8: Some(11.into()),
         };
         let file = tempfile::NamedTempFile::new().unwrap();
         let open = || WalletDb::for_path(file.path(), network, test_clock(), test_rng()).unwrap();

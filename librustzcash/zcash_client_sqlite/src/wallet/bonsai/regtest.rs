@@ -43,7 +43,7 @@ fn network() -> LocalNetwork {
         nu6_2: later,
         nu6_3: later,
         nu7: later,
-        nu7_1: later,
+        nu8: later,
     }
 }
 fn port(name: &str) -> u16 {
@@ -149,7 +149,7 @@ async fn mines_bonsai_payments_and_restores_spent_history_from_seed() {
     let node = Node(port("BONSAI_REGTEST_RPC_PORT"));
     assert_eq!(node.rpc("getblockhash", json!([0])), GENESIS);
     let info = node.rpc("getblockchaininfo", json!([]));
-    assert_eq!(info["upgrades"]["fffffffe"]["activationheight"], 103);
+    assert_eq!(info["upgrades"]["42e13092"]["activationheight"], 103);
     let channel = Endpoint::new(format!(
         "http://127.0.0.1:{}",
         port("BONSAI_REGTEST_GRPC_PORT")

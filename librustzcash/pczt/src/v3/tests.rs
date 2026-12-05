@@ -29,7 +29,7 @@ fn network() -> LocalNetwork {
         nu6_2: first,
         nu6_3: first,
         nu7: first,
-        nu7_1: Some(12.into()),
+        nu8: Some(12.into()),
     }
 }
 
